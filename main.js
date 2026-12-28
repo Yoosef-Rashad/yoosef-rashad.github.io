@@ -5,7 +5,7 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)')
 const root = document.documentElement
 
 function animationsEnabled() {
-  return !motion.matches && !root.classList.contains('still')
+  return root.classList.contains('motion-on') || (!motion.matches && !root.classList.contains('still'))
 }
 
 function setupMotionControl() {
@@ -17,7 +17,9 @@ function setupMotionControl() {
   label()
   motion.addEventListener('change', label)
   button.addEventListener('click', () => {
-    const paused = root.classList.toggle('still')
+    const paused = animationsEnabled()
+    root.classList.toggle('still', paused)
+    root.classList.toggle('motion-on', !paused)
     label()
     try {
       localStorage.setItem('motion', paused ? 'off' : 'on')

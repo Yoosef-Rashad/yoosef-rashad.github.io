@@ -24,7 +24,11 @@
   .motion-control { margin-right: -3px }
 }
 @media (prefers-reduced-motion: reduce) {
-  .motion-control { display: none }
+  html:not(.motion-on) .pause { display: none }
+  html:not(.motion-on) .motion-control .play { display: block }
+  html:not(.motion-on) :is(.signals,.waves,.orbit use) { display: none }
+  html:not(.motion-on) .orbit { opacity: .42 }
+  html:not(.motion-on) details::details-content { transition: none }
 }
 .still, .still *, .still *::before, .still *::after {
   transition: none !important;
@@ -54,134 +58,132 @@
 }
 .orbit use { display: none }
 
-@media (prefers-reduced-motion: no-preference) {
-  /* Header, theme change and the two lines of type */
-  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal }
-  ::view-transition-new(root) { animation: switch-theme .56s cubic-bezier(.64,0,.23,1) both }
-  .nav-bar .brand svg { animation: mark-in .64s var(--curve) backwards }
-  .nav-bar nav a { animation: descend .5s calc(var(--order, 0) * 50ms) var(--curve) backwards }
-  .actions { animation: descend .56s .12s var(--curve) backwards }
-  .motion-control .icon { transition: transform .35s var(--curve) }
-  .motion-control:hover .icon { transform: scale(1.16) }
-  #navigation a:hover::after { transform: scaleX(.57) }
-  #navigation a[aria-current]::after { transform: scaleX(1) }
-  .name-line { animation: name-in .76s var(--curve) backwards }
-  .name-line:nth-of-type(2) { animation-delay: .11s }
-  .intro h1 span:last-child { animation: land .65s .44s both }
-  .intro .availability { animation: lift .55s var(--curve) backwards }
-  .availability > span { position: relative }
-  .availability > span::after {
-    content: "";
-    position: absolute;
-    inset: -2px;
-    border: 1px solid var(--green);
-    border-radius: 50%;
-    opacity: 0;
-    animation: ripple 2.6s ease-out infinite;
-  }
-  .intro .role { animation: lift .65s .23s var(--curve) backwards }
-  .intro .summary { animation: lift .65s .32s var(--curve) backwards }
-  .intro .cta a { animation: lift .65s calc(.4s + var(--order, 0) * .085s) var(--curve) backwards }
-  .hero-foot { animation: lift .74s .58s var(--curve) backwards }
-  .intro h1:hover span:last-child { box-shadow: 0 0 .23em #426bff99 }
-  .button { isolation: isolate; position: relative; overflow: hidden }
-  .button::before {
-    content: "";
-    position: absolute;
-    inset: -15% 0;
-    background: linear-gradient(105deg, transparent 26%, #fff3, transparent 74%);
-    translate: -120% 0;
-    z-index: -1;
-    pointer-events: none;
-  }
-  .button:is(:hover,:focus-visible)::before { animation: flash .72s var(--curve) }
-  .hero.in-view .primary:not(:hover,:focus-visible)::before { animation: glint 6.8s 1.25s infinite }
-  .text-link:is(:hover,:focus-visible) .icon, .profiles a:hover .icon:last-child { animation: flick .54s var(--curve) }
-  .copy.copied .icon { animation: pop .45s var(--curve) }
-
-  /* All traces use the same physical alignment as the server illustration. */
-  .server { animation: hover-stack 5.8s ease-in-out infinite }
-  .server img { animation: power-on .95s var(--curve) backwards }
-  .signals {
-    display: block;
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    stroke: #89ceff;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.75;
-    mix-blend-mode: screen;
-  }
-  .edges use {
-    stroke-dasharray: 9 91;
-    animation: edge-light 4.8s infinite linear;
-  }
-  .edges use:nth-child(2) { animation-delay: .72s }
-  .edges use:nth-child(3) { animation-delay: 1.44s }
-  .request {
-    stroke-width: 2.6;
-    stroke: #439cff;
-    stroke-dasharray: 5 95;
-    animation: data-run 4.8s .45s infinite ease-in-out both;
-  }
-  .request.head { stroke: white; stroke-width: 3.5; stroke-dasharray: .14 99.86 }
-  .scene:has(.api:is(:hover,[open],:focus-within)) .edges use:first-child,
-  .scene:has(.layers:is(:hover,[open],:focus-within)) .edges use:nth-child(2),
-  .scene:has(.database:is(:hover,[open],:focus-within)) .edges use:last-child {
-    animation: trace-edge .85s var(--curve) both;
-    stroke: #c4e4ff;
-    stroke-width: 2.4;
-  }
-  .scene:has(.api:is(:hover,[open],:focus-within)) .callouts g:first-child,
-  .scene:has(.layers:is(:hover,[open],:focus-within)) .callouts g:nth-child(2),
-  .scene:has(.database:is(:hover,[open],:focus-within)) .callouts g:last-child {
-    stroke: var(--accent);
-    stroke-width: 2.25;
-  }
-  .waves {
-    position: absolute;
-    inset: 48% 17% 12%;
-    display: grid;
-    place-items: center;
-    pointer-events: none;
-    transform: scaleY(.51) rotate(45deg);
-  }
-  .waves i {
-    position: absolute;
-    width: 70%;
-    aspect-ratio: 1;
-    border-radius: 8%;
-    border: 1.4px solid #4e89ff;
-    animation: broadcast 6s infinite cubic-bezier(.18,.45,.49,.92);
-  }
-  .waves i:nth-child(2) { animation-delay: -2s }
-  .waves i:nth-child(3) { animation-delay: -4s }
-  .callouts g, .layer.api { --step: .36s }
-  .callouts g:nth-child(2), .layer.layers { --step: .56s }
-  .callouts g:nth-child(3), .layer.database { --step: .76s }
-  .callouts path {
-    stroke-dasharray: 210;
-    animation: connect .56s var(--step) var(--curve) backwards;
-  }
-  .callouts circle { transform-box: fill-box; transform-origin: center; animation: pop .42s var(--step) var(--curve) backwards }
-  .callouts circle:first-of-type { animation: ping 3.5s calc(var(--step) * 5) ease-out infinite }
-  .layer summary { animation: pin-in .56s calc(var(--step) + .16s) var(--curve) backwards }
-  .layer[open] .icon { animation: pop .47s var(--curve) }
-  .junctions { animation: flicker 4.5s infinite ease-in-out }
-  .circuits, .server, .scene::before, .art img, .art::before { transition: translate .44s var(--curve) }
-  .art img { transition: translate .48s var(--curve), transform .7s var(--curve) }
-  :root:not(.still) :is(.server,.art img) { translate: var(--dx,0px) var(--dy,0px) }
-  :root:not(.still) .scene::before { translate: calc(5 * var(--dx,0px)) calc(5 * var(--dy,0px)) }
-  :root:not(.still) .circuits, :root:not(.still) .art::before { translate: calc(-1.4 * var(--dx,0px)) calc(-1.4 * var(--dy,0px)) }
-
-  /* The visitor can pause the continuous effects without hiding the diagram. */
-  .still :is(.signals,.waves) { display: none }
-  .hero:not(.in-view) :is(.pulses use,.server,.waves i,.signals use,.callouts circle,.junctions),
-  .hero:not(.in-view) .mouse::before,
-  .hero:not(.in-view) .availability > span::after,
-  .hero:not(.in-view) .primary::before { animation-play-state: paused }
+/* Header, theme change and the two lines of type */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal }
+::view-transition-new(root) { animation: switch-theme .56s cubic-bezier(.64,0,.23,1) both }
+.nav-bar .brand svg { animation: mark-in .64s var(--curve) backwards }
+.nav-bar nav a { animation: descend .5s calc(var(--order, 0) * 50ms) var(--curve) backwards }
+.actions { animation: descend .56s .12s var(--curve) backwards }
+.motion-control .icon { transition: transform .35s var(--curve) }
+.motion-control:hover .icon { transform: scale(1.16) }
+#navigation a:hover::after { transform: scaleX(.57) }
+#navigation a[aria-current]::after { transform: scaleX(1) }
+.name-line { animation: name-in .76s var(--curve) backwards }
+.name-line:nth-of-type(2) { animation-delay: .11s }
+.intro h1 span:last-child { animation: land .65s .44s both }
+.intro .availability { animation: lift .55s var(--curve) backwards }
+.availability > span { position: relative }
+.availability > span::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 1px solid var(--green);
+  border-radius: 50%;
+  opacity: 0;
+  animation: ripple 2.6s ease-out infinite;
 }
+.intro .role { animation: lift .65s .23s var(--curve) backwards }
+.intro .summary { animation: lift .65s .32s var(--curve) backwards }
+.intro .cta a { animation: lift .65s calc(.4s + var(--order, 0) * .085s) var(--curve) backwards }
+.hero-foot { animation: lift .74s .58s var(--curve) backwards }
+.intro h1:hover span:last-child { box-shadow: 0 0 .23em #426bff99 }
+.button { isolation: isolate; position: relative; overflow: hidden }
+.button::before {
+  content: "";
+  position: absolute;
+  inset: -15% 0;
+  background: linear-gradient(105deg, transparent 26%, #fff3, transparent 74%);
+  translate: -120% 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.button:is(:hover,:focus-visible)::before { animation: flash .72s var(--curve) }
+.hero.in-view .primary:not(:hover,:focus-visible)::before { animation: glint 6.8s 1.25s infinite }
+.text-link:is(:hover,:focus-visible) .icon, .profiles a:hover .icon:last-child { animation: flick .54s var(--curve) }
+.copy.copied .icon { animation: pop .45s var(--curve) }
+
+/* All traces use the same physical alignment as the server illustration. */
+.server { animation: hover-stack 5.8s ease-in-out infinite }
+.server img { animation: power-on .95s var(--curve) backwards }
+.signals {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  stroke: #89ceff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+  mix-blend-mode: screen;
+}
+.edges use {
+  stroke-dasharray: 9 91;
+  animation: edge-light 4.8s infinite linear;
+}
+.edges use:nth-child(2) { animation-delay: .72s }
+.edges use:nth-child(3) { animation-delay: 1.44s }
+.request {
+  stroke-width: 2.6;
+  stroke: #439cff;
+  stroke-dasharray: 5 95;
+  animation: data-run 4.8s .45s infinite ease-in-out both;
+}
+.request.head { stroke: white; stroke-width: 3.5; stroke-dasharray: .14 99.86 }
+.scene:has(.api:is(:hover,[open],:focus-within)) .edges use:first-child,
+.scene:has(.layers:is(:hover,[open],:focus-within)) .edges use:nth-child(2),
+.scene:has(.database:is(:hover,[open],:focus-within)) .edges use:last-child {
+  animation: trace-edge .85s var(--curve) both;
+  stroke: #c4e4ff;
+  stroke-width: 2.4;
+}
+.scene:has(.api:is(:hover,[open],:focus-within)) .callouts g:first-child,
+.scene:has(.layers:is(:hover,[open],:focus-within)) .callouts g:nth-child(2),
+.scene:has(.database:is(:hover,[open],:focus-within)) .callouts g:last-child {
+  stroke: var(--accent);
+  stroke-width: 2.25;
+}
+.waves {
+  position: absolute;
+  inset: 48% 17% 12%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transform: scaleY(.51) rotate(45deg);
+}
+.waves i {
+  position: absolute;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 8%;
+  border: 1.4px solid #4e89ff;
+  animation: broadcast 6s infinite cubic-bezier(.18,.45,.49,.92);
+}
+.waves i:nth-child(2) { animation-delay: -2s }
+.waves i:nth-child(3) { animation-delay: -4s }
+.callouts g, .layer.api { --step: .36s }
+.callouts g:nth-child(2), .layer.layers { --step: .56s }
+.callouts g:nth-child(3), .layer.database { --step: .76s }
+.callouts path {
+  stroke-dasharray: 210;
+  animation: connect .56s var(--step) var(--curve) backwards;
+}
+.callouts circle { transform-box: fill-box; transform-origin: center; animation: pop .42s var(--step) var(--curve) backwards }
+.callouts circle:first-of-type { animation: ping 3.5s calc(var(--step) * 5) ease-out infinite }
+.layer summary { animation: pin-in .56s calc(var(--step) + .16s) var(--curve) backwards }
+.layer[open] .icon { animation: pop .47s var(--curve) }
+.junctions { animation: flicker 4.5s infinite ease-in-out }
+.circuits, .server, .scene::before, .art img, .art::before { transition: translate .44s var(--curve) }
+.art img { transition: translate .48s var(--curve), transform .7s var(--curve) }
+:root:not(.still) :is(.server,.art img) { translate: var(--dx,0px) var(--dy,0px) }
+:root:not(.still) .scene::before { translate: calc(5 * var(--dx,0px)) calc(5 * var(--dy,0px)) }
+:root:not(.still) .circuits, :root:not(.still) .art::before { translate: calc(-1.4 * var(--dx,0px)) calc(-1.4 * var(--dy,0px)) }
+
+/* The visitor can pause the continuous effects without hiding the diagram. */
+.still :is(.signals,.waves) { display: none }
+.hero:not(.in-view) :is(.pulses use,.server,.waves i,.signals use,.callouts circle,.junctions),
+.hero:not(.in-view) .mouse::before,
+.hero:not(.in-view) .availability > span::after,
+.hero:not(.in-view) .primary::before { animation-play-state: paused }
 
 @keyframes switch-theme {
   from { clip-path: circle(0 at var(--origin)) }
@@ -237,87 +239,85 @@
 @keyframes ping { 0%,100% { scale: 1 } 12% { scale: 1.56 } 28%,90% { scale: 1 } }
 @keyframes flicker { 0%,100% { opacity: .6 } 47% { opacity: 1 } 65% { opacity: .88 } }
 
-@media (prefers-reduced-motion: no-preference) {
-  /* Reveal each section when it reaches the viewport. */
-  .heading.in-view .kicker { animation: lift .46s var(--curve) backwards }
-  .heading.in-view .kicker::before { transform-origin: left; animation: rule-in .8s .12s var(--curve) backwards }
-  .heading.in-view h2, .contact.in-view h2 { animation: unveil .86s .09s var(--curve) backwards }
-  .heading.in-view h2 span, .contact.in-view h2 span { animation: land .62s .42s backwards }
-  .bio.in-view > *, .disciplines.in-view details, .principle-list.in-view > div,
-  .contact.in-view .frame > :not(h2), .project.in-view .overview > :not(.read) {
-    animation: lift .65s calc(var(--order, 0) * .075s) var(--curve) backwards;
-  }
-  .disciplines details[open] summary .icon:first-child { animation: pop .54s var(--curve) }
-  .disciplines details[open] .tools { animation: lift .46s .1s var(--curve) backwards }
-  @supports (interpolate-size: allow-keywords) {
-    .disciplines { interpolate-size: allow-keywords }
-    .disciplines details::details-content {
-      height: 0;
-      overflow: clip;
-      transition: height .38s var(--curve), content-visibility .38s allow-discrete;
-    }
-    .disciplines details[open]::details-content { height: auto }
-  }
-  .technologies.in-view a {
-    animation: tile-in .62s calc(var(--order) * .06s) var(--curve) backwards;
-  }
-  .technologies [aria-selected=true]::after { animation: rule-in .46s var(--curve) }
-  .technologies [aria-selected=true] img { animation: select-icon .53s var(--curve) }
-  .tech-info [role=tabpanel] h3 { animation: lift .39s var(--curve) backwards }
-  .tech-info [role=tabpanel] p { animation: lift .49s .08s var(--curve) backwards }
-
-  /* Each orbit follows the silhouette of its project. */
-  .project.in-view .art { animation: panel-in .87s var(--curve) backwards }
-  .project.in-view .art img { animation: focus-in .92s .09s var(--curve) backwards }
-  .project.in-view .tags li, .case .tags li { animation: pin-in .44s calc(.22s + var(--order) * .065s) var(--curve) backwards }
-  .orbit { opacity: 1; stroke-width: 1.3; stroke-linecap: round }
-  .orbit > :first-child { opacity: .44 }
-  .orbit use {
-    display: block;
-    stroke: var(--highlight);
-    stroke-width: 2.5;
-    stroke-dasharray: 6 44;
-    animation: orbit 8s infinite linear;
-    animation-play-state: paused;
-  }
-  .orbit use:last-child {
-    stroke-dasharray: .25 49.75;
-    stroke-width: 5;
-    stroke: color-mix(in srgb, var(--highlight), white 60%);
-  }
-  .tasks .orbit use { animation-direction: reverse; animation-duration: 10s }
-  .portal .orbit use { animation-duration: 7s }
-  .project.in-view .orbit use { animation-play-state: running }
-  .project:is(:hover,:focus-within) .orbit > :first-child { opacity: .76 }
-  .project .art::before { transition: opacity .5s, translate .6s var(--curve) }
-  .project:is(:hover,:focus-within) .art::before { opacity: .33 }
-  .still .orbit use { display: none }
-
-  /* Case studies replay the steps when another project opens. */
-  .case[open] { animation: dialog-in .46s var(--curve) }
-  .case[open]::backdrop { animation: fade-in .32s ease-out }
-  .case[open] .study > :is(h4,p,dl) { animation: lift .5s .09s var(--curve) backwards }
-  .case[open] .flow li { animation: step-in .57s calc(.19s + var(--order) * .16s) var(--curve) backwards }
-  .case[open] .flow li + li::before { animation: tick 3.8s calc(var(--order) * .43s) infinite }
-  .case[open] .close:hover .icon { rotate: 90deg }
-  .case .close .icon { transition: rotate .32s var(--curve) }
-
-  .principle-list.in-view .motif i {
-    animation: assemble 5.4s calc(var(--order) * .45s) infinite both;
-    --x: -15px;
-    --y: 0px;
-  }
-  .principle-list.in-view .motif-2 i { --x: 15px }
-  .principle-list.in-view .motif-3 i { --x: 0px; --y: -13px }
-  .principle-list.in-view .motif i:last-child { animation-direction: reverse }
-  .principle-list.in-view .motif i:nth-child(2) { animation: none }
-  .contact.in-view::before { animation: breathe 7s ease-in-out infinite }
-  .contact:not(.in-view) .availability > span::after { animation-play-state: paused }
-  .contact.in-view .profiles a { animation: lift .66s .27s var(--curve) backwards }
-  .contact.in-view .profiles a + a { animation-delay: .39s }
-  footer.in-view .brand svg { animation: mark-in .6s var(--curve) }
-  footer.in-view .back { animation: pop .62s .11s var(--curve) backwards }
+/* Reveal each section when it reaches the viewport. */
+.heading.in-view .kicker { animation: lift .46s var(--curve) backwards }
+.heading.in-view .kicker::before { transform-origin: left; animation: rule-in .8s .12s var(--curve) backwards }
+.heading.in-view h2, .contact.in-view h2 { animation: unveil .86s .09s var(--curve) backwards }
+.heading.in-view h2 span, .contact.in-view h2 span { animation: land .62s .42s backwards }
+.bio.in-view > *, .disciplines.in-view details, .principle-list.in-view > div,
+.contact.in-view .frame > :not(h2), .project.in-view .overview > :not(.read) {
+  animation: lift .65s calc(var(--order, 0) * .075s) var(--curve) backwards;
 }
+.disciplines details[open] summary .icon:first-child { animation: pop .54s var(--curve) }
+.disciplines details[open] .tools { animation: lift .46s .1s var(--curve) backwards }
+@supports (interpolate-size: allow-keywords) {
+  .disciplines { interpolate-size: allow-keywords }
+  .disciplines details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height .38s var(--curve), content-visibility .38s allow-discrete;
+  }
+  .disciplines details[open]::details-content { height: auto }
+}
+.technologies.in-view a {
+  animation: tile-in .62s calc(var(--order) * .06s) var(--curve) backwards;
+}
+.technologies [aria-selected=true]::after { animation: rule-in .46s var(--curve) }
+.technologies [aria-selected=true] img { animation: select-icon .53s var(--curve) }
+.tech-info [role=tabpanel] h3 { animation: lift .39s var(--curve) backwards }
+.tech-info [role=tabpanel] p { animation: lift .49s .08s var(--curve) backwards }
+
+/* Each orbit follows the silhouette of its project. */
+.project.in-view .art { animation: panel-in .87s var(--curve) backwards }
+.project.in-view .art img { animation: focus-in .92s .09s var(--curve) backwards }
+.project.in-view .tags li, .case .tags li { animation: pin-in .44s calc(.22s + var(--order) * .065s) var(--curve) backwards }
+.orbit { opacity: 1; stroke-width: 1.3; stroke-linecap: round }
+.orbit > :first-child { opacity: .44 }
+.orbit use {
+  display: block;
+  stroke: var(--highlight);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 44;
+  animation: orbit 8s infinite linear;
+  animation-play-state: paused;
+}
+.orbit use:last-child {
+  stroke-dasharray: .25 49.75;
+  stroke-width: 5;
+  stroke: color-mix(in srgb, var(--highlight), white 60%);
+}
+.tasks .orbit use { animation-direction: reverse; animation-duration: 10s }
+.portal .orbit use { animation-duration: 7s }
+.project.in-view .orbit use { animation-play-state: running }
+.project:is(:hover,:focus-within) .orbit > :first-child { opacity: .76 }
+.project .art::before { transition: opacity .5s, translate .6s var(--curve) }
+.project:is(:hover,:focus-within) .art::before { opacity: .33 }
+.still .orbit use { display: none }
+
+/* Case studies replay the steps when another project opens. */
+.case[open] { animation: dialog-in .46s var(--curve) }
+.case[open]::backdrop { animation: fade-in .32s ease-out }
+.case[open] .study > :is(h4,p,dl) { animation: lift .5s .09s var(--curve) backwards }
+.case[open] .flow li { animation: step-in .57s calc(.19s + var(--order) * .16s) var(--curve) backwards }
+.case[open] .flow li + li::before { animation: tick 3.8s calc(var(--order) * .43s) infinite }
+.case[open] .close:hover .icon { rotate: 90deg }
+.case .close .icon { transition: rotate .32s var(--curve) }
+
+.principle-list.in-view .motif i {
+  animation: assemble 5.4s calc(var(--order) * .45s) infinite both;
+  --x: -15px;
+  --y: 0px;
+}
+.principle-list.in-view .motif-2 i { --x: 15px }
+.principle-list.in-view .motif-3 i { --x: 0px; --y: -13px }
+.principle-list.in-view .motif i:last-child { animation-direction: reverse }
+.principle-list.in-view .motif i:nth-child(2) { animation: none }
+.contact.in-view::before { animation: breathe 7s ease-in-out infinite }
+.contact:not(.in-view) .availability > span::after { animation-play-state: paused }
+.contact.in-view .profiles a { animation: lift .66s .27s var(--curve) backwards }
+.contact.in-view .profiles a + a { animation-delay: .39s }
+footer.in-view .brand svg { animation: mark-in .6s var(--curve) }
+footer.in-view .back { animation: pop .62s .11s var(--curve) backwards }
 
 @keyframes rule-in { from { scale: 0 1 } }
 @keyframes unveil {

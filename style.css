@@ -672,7 +672,7 @@ footer { border-top: 1px solid var(--stroke) }
 }
 @keyframes expand { from { opacity: .25; transform: translateY(6px) } }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important }
+  html:not(.motion-on), html:not(.motion-on) *, html:not(.motion-on) *::before, html:not(.motion-on) *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important }
 }
 
 .missing { min-height: 100svh; display: flex; align-items: center; justify-content: space-between; padding-block: 48px }
