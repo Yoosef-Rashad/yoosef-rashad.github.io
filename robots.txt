@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yoosef-rashad.github.io/sitemap.xml
